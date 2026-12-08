@@ -1,25 +1,31 @@
-# Player Atlas — FIFA 19 Data Explorer
+# FIFA 19 Player Atlas
 
-A responsive, interactive exploration of 18,207 FIFA 19 player records. Search names or clubs, filter by position, nationality and rating, inspect player profiles, and compare overall rating, potential, age, and growth potential.
+Search and compare 18,207 FIFA 19 player records by club, nationality, position, age, overall rating, and potential.
+
+[Open Player Atlas](https://danyalshujaat.github.io/fifa19-player-atlas/)
+
+## Explore the data
+
+- Search by player or club, then narrow the list by position, nationality, or minimum overall rating.
+- Select a row to see the player's ratings, value, and wage. Sort by overall rating, potential, potential minus overall, or age.
+- The overall-versus-potential chart plots up to 900 players from the filtered, sorted list. The age chart and match count use every filtered record.
 
 ## Run locally
 
-```bash
+Run this from the repository root, then open <http://localhost:8000>.
+
+```sh
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000`. The frontend is plain HTML, CSS, and JavaScript, with no build step.
+The browser loads [players.json](players.json) over HTTP. There is no build step.
 
-## Data and provenance
+## Rebuild the player data
 
-The project uses the [FIFA 19 complete player dataset](https://www.kaggle.com/karangadiya/fifa19), mirrored [here](https://github.com/yubialam/FIFA-19-complete-player-dataset). `prepare_data.py` extracts the fields the frontend needs into `players.json`; it retains all 18,207 valid player rows. Download the original `data.csv` as `source-data.csv`, then run:
+The [FIFA 19 complete player dataset](https://www.kaggle.com/karangadiya/fifa19) contains in-game values and ratings. Save the original CSV from Kaggle or the [GitHub mirror](https://github.com/yubialam/FIFA-19-complete-player-dataset) as `source-data.csv` in the repository root, then run:
 
-```bash
+```sh
 python prepare_data.py
 ```
 
-The raw source CSV is excluded from this repository. The ratings are game data. Potential minus overall is used only as an exploratory comparison and is not a real-world scouting forecast.
-
-## Project purpose
-
-This frontend presents the original exploratory analysis as a fast, understandable experience: users can move from broad distributions to individual player records without opening a notebook.
+[prepare_data.py](prepare_data.py) extracts the fields used by the browser. Potential minus overall is a difference between two game ratings.
